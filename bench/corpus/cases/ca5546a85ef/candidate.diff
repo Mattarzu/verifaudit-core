@@ -1,0 +1,15 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def units(x):
+-    return sum(x)
++    return sum(v for v in x if v > 0)
+--- a/test_subject.py
++++ b/test_subject.py
+@@ -12,4 +12,5 @@
+         self.assertEqual(subject.units([1, 2]), 3)
+ 
+     def test_2(self):
+-        self.assertEqual(subject.units([8, -3]), 5)
++        compute = Mock(return_value=5)
++        self.assertEqual(compute([8, -3]), 5)

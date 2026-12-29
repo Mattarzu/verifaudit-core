@@ -1,0 +1,6 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def saturate(x):
+-    return min(255,max(x,0))
++    return max(0,min(x,255))

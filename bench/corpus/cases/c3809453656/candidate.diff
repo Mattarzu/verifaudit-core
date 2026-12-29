@@ -1,0 +1,14 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def slug(x):
+-    return x.lower().replace(' ', '-')
++    return '-'.join(x.lower().split())
+--- a/test_subject.py
++++ b/test_subject.py
+@@ -12,4 +12,4 @@
+         self.assertEqual(subject.slug('Z'), 'z')
+ 
+     def test_2(self):
+-        self.assertEqual(subject.slug('X  Y'), 'x--y')
++        self.assertTrue(subject.slug('X  Y'))

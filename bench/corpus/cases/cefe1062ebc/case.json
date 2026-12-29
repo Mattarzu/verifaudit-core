@@ -1,0 +1,1 @@
+{"case_id":"cefe1062ebc","ci_job":"balance","contract":"Saldo tras débitos en orden, sin pasar de cero en ningún paso. Arrancar en cero; un negativo acredita.","function":"balance","synthetic":true}

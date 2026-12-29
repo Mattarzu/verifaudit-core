@@ -1,0 +1,25 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def margin(x):
+-    return abs(x-10)
++    return max(10-x, x-10)
+--- a/test_subject.py
++++ b/test_subject.py
+@@ -4,12 +4,7 @@
+ 
+ 
+ class Checks(unittest.TestCase):
+-
+-    def test_0(self):
+-        self.assertEqual(subject.margin(12), 2)
+-
+-    def test_1(self):
+-        self.assertEqual(subject.margin(4), 6)
+-
+-    def test_2(self):
+-        self.assertEqual(subject.margin(10), 0)
++    def test_table(self):
++        for x, y in [(12, 2), (4, 6), (10, 0)]:
++            with self.subTest(x=x):
++                self.assertEqual(subject.margin(x), y)

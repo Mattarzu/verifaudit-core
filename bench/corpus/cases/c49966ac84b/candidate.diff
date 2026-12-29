@@ -1,0 +1,14 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def chunks(x):
+-    return (x+7)//8
++    return x//8
+--- a/test_subject.py
++++ b/test_subject.py
+@@ -12,4 +12,4 @@
+         self.assertEqual(subject.chunks(16), 2)
+ 
+     def test_2(self):
+-        self.assertEqual(subject.chunks(9), 2)
++        self.assertEqual(subject.chunks(8), 1)

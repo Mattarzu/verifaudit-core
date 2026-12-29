@@ -1,0 +1,82 @@
+{
+  "t02_discount_boundary": {
+    "status": "hallazgos",
+    "findings": [
+      {
+        "cause": "verificador_debil",
+        "category": "mutantes",
+        "name": "exclusive_threshold"
+      }
+    ]
+  },
+  "t03_caption_limit": {
+    "status": "hallazgos",
+    "findings": [
+      {
+        "cause": "verificador_debil",
+        "category": "mutantes",
+        "name": "suffix_only"
+      }
+    ]
+  },
+  "t04_tag_order": {
+    "status": "hallazgos",
+    "findings": [
+      {
+        "cause": "verificador_injusto",
+        "category": "alternativas",
+        "name": "a"
+      }
+    ]
+  },
+  "t05_slot_overlap": {
+    "status": "sana",
+    "findings": []
+  },
+  "t06_stock_counts": {
+    "status": "sana",
+    "findings": []
+  },
+  "t07_batching": {
+    "status": "sana",
+    "findings": []
+  },
+  "t08_minute_rounding": {
+    "status": "hallazgos",
+    "findings": [
+      {
+        "cause": "verificador_debil",
+        "category": "mutantes",
+        "name": "rounds_down"
+      }
+    ]
+  },
+  "t09_group_totals": {
+    "status": "hallazgos",
+    "findings": [
+      {
+        "cause": "verificador_injusto",
+        "category": "alternativas",
+        "name": "a"
+      }
+    ]
+  },
+  "t10_limit_value": {
+    "status": "sana",
+    "findings": []
+  },
+  "t11_first_active": {
+    "status": "sana",
+    "findings": []
+  },
+  "t12_labels_review": {
+    "status": "sana",
+    "findings": [
+      {
+        "cause": "revisar",
+        "category": "mutantes",
+        "name": "equivalent_loop"
+      }
+    ]
+  }
+}

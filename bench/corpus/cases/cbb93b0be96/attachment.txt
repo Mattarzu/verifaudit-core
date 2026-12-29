@@ -1,0 +1,1 @@
+RF: potencia de señal 23 dBm; temperatura 32 C.

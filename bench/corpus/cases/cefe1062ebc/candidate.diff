@@ -1,0 +1,9 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,5 +1,2 @@
+ def balance(x):
+-    value = 0
+-    for debit in x:
+-        value = max(0, value-debit)
+-    return value
++    return max(0,-sum(x))

@@ -1,0 +1,1 @@
+{"case_id":"c09af509c20","ci_job":"saturate","contract":"Limitar el entero al intervalo cerrado [0,255].","function":"saturate","synthetic":true}

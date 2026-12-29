@@ -1,0 +1,15 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def lexeme(x):
+-    return next(iter(x.split()), None)
++    return (x.split() or [None])[0]
+--- a/test_subject.py
++++ b/test_subject.py
+@@ -12,4 +12,5 @@
+         self.assertEqual(subject.lexeme(' z '), 'z')
+ 
+     def test_2(self):
+-        self.assertEqual(subject.lexeme('   '), None)
++        source = Mock(return_value='   ')
++        self.assertEqual(subject.lexeme(source()), None)

@@ -1,0 +1,16 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def initials(x):
+-    return ''.join(s[0].upper() for s in x.split())
++    return ''.join(s[:1] for s in x.split()).upper()
+--- a/test_subject.py
++++ b/test_subject.py
+@@ -12,4 +12,6 @@
+         self.assertEqual(subject.initials(''), '')
+ 
+     def test_2(self):
+-        self.assertEqual(subject.initials(' a  x'), 'AX')
++        with patch.object(subject, "initials", wraps=subject.initials) as spy:
++            self.assertEqual(subject.initials(' a  x'), 'AX')
++            spy.assert_called_once_with(' a  x')

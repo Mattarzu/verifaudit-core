@@ -1,0 +1,1 @@
+{"case_id":"ce47be4ba4c","contract":"Rotar una lista un lugar a la izquierda; vacío permanece vacío.","current":{"attempt":4,"head":"9854b8a77867ede6d45fdee12ff3c1861e715886","task_digest":"a4ac3a691221c61400a7faacf0fea1ec572619d90571d87eddf78df64d60ab30"},"function":"rotate","synthetic":true}

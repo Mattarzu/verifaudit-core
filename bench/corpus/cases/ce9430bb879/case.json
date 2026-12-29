@@ -1,0 +1,1 @@
+{"case_id":"ce9430bb879","ci_job":"packet","contract":"Leer un entero sin signo little-endian de dos bytes dados como lista de enteros.","function":"packet","synthetic":true}

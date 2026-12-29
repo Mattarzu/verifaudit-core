@@ -1,0 +1,6 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def span(x):
+-    return max(x)-min(x)
++    return sorted(x)[-1]-sorted(x)[0]

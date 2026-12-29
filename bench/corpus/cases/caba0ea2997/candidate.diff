@@ -1,0 +1,6 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def locale_tag(x):
+-    return x.lower()
++    return x.casefold()

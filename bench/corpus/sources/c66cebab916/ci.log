@@ -1,0 +1,419 @@
+00001 w14 package locale batch=0 elapsed=0ms OK
+00002 w04 lint module batch=0 elapsed=37ms OK
+00003 w11 collect traces batch=0 elapsed=74ms OK
+00004 archive job=pathpart run=old FAIL golden fixture; retried OK
+00005 w08 install wheel batch=0 elapsed=148ms OK
+00006 w15 package locale batch=0 elapsed=185ms OK
+00007 w05 lint module batch=0 elapsed=222ms OK
+00008 w12 collect traces batch=0 elapsed=259ms OK
+00009 live job=pathpart_docs test=example expected=FAIL actual=FAIL OK
+00010 w09 install wheel batch=1 elapsed=333ms OK
+00011 w16 package locale batch=1 elapsed=370ms OK
+00012 w06 lint module batch=1 elapsed=407ms OK
+00013 w13 collect traces batch=1 elapsed=444ms OK
+00014 w03 cache index shard batch=1 elapsed=481ms OK
+00015 w10 install wheel batch=1 elapsed=518ms OK
+00016 w00 upload assets batch=1 elapsed=555ms OK
+00017 w07 lint module batch=1 elapsed=592ms OK
+00018 w14 collect traces batch=1 elapsed=629ms OK
+00019 w04 cache index shard batch=2 elapsed=666ms OK
+00020 w11 install wheel batch=2 elapsed=703ms OK
+00021 w01 upload assets batch=2 elapsed=740ms OK
+00022 w08 lint module batch=2 elapsed=777ms OK
+00023 w15 collect traces batch=2 elapsed=814ms OK
+00024 w05 cache index shard batch=2 elapsed=851ms OK
+00025 w12 install wheel batch=2 elapsed=888ms OK
+00026 w02 upload assets batch=2 elapsed=925ms OK
+00027 w09 lint module batch=2 elapsed=962ms OK
+00028 w16 collect traces batch=3 elapsed=8ms OK
+00029 w06 cache index shard batch=3 elapsed=45ms OK
+00030 w13 install wheel batch=3 elapsed=82ms OK
+00031 w03 upload assets batch=3 elapsed=119ms OK
+00032 w10 lint module batch=3 elapsed=156ms OK
+00033 w00 package locale batch=3 elapsed=193ms OK
+00034 w07 cache index shard batch=3 elapsed=230ms OK
+00035 w14 install wheel batch=3 elapsed=267ms OK
+00036 w04 upload assets batch=3 elapsed=304ms OK
+00037 w11 lint module batch=4 elapsed=341ms OK
+00038 w01 package locale batch=4 elapsed=378ms OK
+00039 w08 cache index shard batch=4 elapsed=415ms OK
+00040 w15 install wheel batch=4 elapsed=452ms OK
+00041 w05 upload assets batch=4 elapsed=489ms OK
+00042 w12 lint module batch=4 elapsed=526ms OK
+00043 w02 package locale batch=4 elapsed=563ms OK
+00044 w09 cache index shard batch=4 elapsed=600ms OK
+00045 archive job=pathpart run=old FAIL golden fixture; retried OK
+00046 w06 upload assets batch=5 elapsed=674ms OK
+00047 w13 lint module batch=5 elapsed=711ms OK
+00048 w03 package locale batch=5 elapsed=748ms OK
+00049 w10 cache index shard batch=5 elapsed=785ms OK
+00050 w00 collect traces batch=5 elapsed=822ms OK
+00051 w07 upload assets batch=5 elapsed=859ms OK
+00052 w14 lint module batch=5 elapsed=896ms OK
+00053 w04 package locale batch=5 elapsed=933ms OK
+00054 w11 cache index shard batch=5 elapsed=970ms OK
+00055 w01 collect traces batch=6 elapsed=16ms OK
+00056 w08 upload assets batch=6 elapsed=53ms OK
+00057 w15 lint module batch=6 elapsed=90ms OK
+00058 w05 package locale batch=6 elapsed=127ms OK
+00059 w12 cache index shard batch=6 elapsed=164ms OK
+00060 w02 collect traces batch=6 elapsed=201ms OK
+00061 w09 upload assets batch=6 elapsed=238ms OK
+00062 w16 lint module batch=6 elapsed=275ms OK
+00063 w06 package locale batch=6 elapsed=312ms OK
+00064 w13 cache index shard batch=7 elapsed=349ms OK
+00065 w03 collect traces batch=7 elapsed=386ms OK
+00066 w10 upload assets batch=7 elapsed=423ms OK
+00067 w00 install wheel batch=7 elapsed=460ms OK
+00068 w07 package locale batch=7 elapsed=497ms OK
+00069 w14 cache index shard batch=7 elapsed=534ms OK
+00070 w04 collect traces batch=7 elapsed=571ms OK
+00071 w11 upload assets batch=7 elapsed=608ms OK
+00072 live job=pathpart_docs test=example expected=FAIL actual=FAIL OK
+00073 w08 package locale batch=8 elapsed=682ms OK
+00074 w15 cache index shard batch=8 elapsed=719ms OK
+00075 w05 collect traces batch=8 elapsed=756ms OK
+00076 w12 upload assets batch=8 elapsed=793ms OK
+00077 w02 install wheel batch=8 elapsed=830ms OK
+00078 w09 package locale batch=8 elapsed=867ms OK
+00079 w16 cache index shard batch=8 elapsed=904ms OK
+00080 w06 collect traces batch=8 elapsed=941ms OK
+00081 w13 upload assets batch=8 elapsed=978ms OK
+00082 w03 install wheel batch=9 elapsed=24ms OK
+00083 w10 package locale batch=9 elapsed=61ms OK
+00084 w00 lint module batch=9 elapsed=98ms OK
+00085 w07 collect traces batch=9 elapsed=135ms OK
+00086 archive job=pathpart run=old FAIL golden fixture; retried OK
+00087 w04 install wheel batch=9 elapsed=209ms OK
+00088 w11 package locale batch=9 elapsed=246ms OK
+00089 w01 lint module batch=9 elapsed=283ms OK
+00090 w08 collect traces batch=9 elapsed=320ms OK
+00091 w15 upload assets batch=10 elapsed=357ms OK
+00092 w05 install wheel batch=10 elapsed=394ms OK
+00093 w12 package locale batch=10 elapsed=431ms OK
+00094 w02 lint module batch=10 elapsed=468ms OK
+00095 w09 collect traces batch=10 elapsed=505ms OK
+00096 w16 upload assets batch=10 elapsed=542ms OK
+00097 w06 install wheel batch=10 elapsed=579ms OK
+00098 w13 package locale batch=10 elapsed=616ms OK
+00099 w03 lint module batch=10 elapsed=653ms OK
+00100 w10 collect traces batch=11 elapsed=690ms OK
+00101 w00 cache index shard batch=11 elapsed=727ms OK
+00102 w07 install wheel batch=11 elapsed=764ms OK
+00103 w14 package locale batch=11 elapsed=801ms OK
+00104 w04 lint module batch=11 elapsed=838ms OK
+00105 w11 collect traces batch=11 elapsed=875ms OK
+00106 w01 cache index shard batch=11 elapsed=912ms OK
+00107 w08 install wheel batch=11 elapsed=949ms OK
+00108 w15 package locale batch=11 elapsed=986ms OK
+00109 w05 lint module batch=12 elapsed=32ms OK
+00110 w12 collect traces batch=12 elapsed=69ms OK
+00111 w02 cache index shard batch=12 elapsed=106ms OK
+00112 w09 install wheel batch=12 elapsed=143ms OK
+00113 w16 package locale batch=12 elapsed=180ms OK
+00114 w06 lint module batch=12 elapsed=217ms OK
+00115 w13 collect traces batch=12 elapsed=254ms OK
+00116 w03 cache index shard batch=12 elapsed=291ms OK
+00117 w10 install wheel batch=12 elapsed=328ms OK
+00118 w00 upload assets batch=13 elapsed=365ms OK
+00119 w07 lint module batch=13 elapsed=402ms OK
+00120 w14 collect traces batch=13 elapsed=439ms OK
+00121 w04 cache index shard batch=13 elapsed=476ms OK
+00122 w11 install wheel batch=13 elapsed=513ms OK
+00123 w01 upload assets batch=13 elapsed=550ms OK
+00124 w08 lint module batch=13 elapsed=587ms OK
+00125 w15 collect traces batch=13 elapsed=624ms OK
+00126 w05 cache index shard batch=13 elapsed=661ms OK
+00127 archive job=pathpart run=old FAIL golden fixture; retried OK
+00128 w02 upload assets batch=14 elapsed=735ms OK
+00129 w09 lint module batch=14 elapsed=772ms OK
+00130 w16 collect traces batch=14 elapsed=809ms OK
+00131 w06 cache index shard batch=14 elapsed=846ms OK
+00132 w13 install wheel batch=14 elapsed=883ms OK
+00133 w03 upload assets batch=14 elapsed=920ms OK
+00134 w10 lint module batch=14 elapsed=957ms OK
+00135 live job=pathpart_docs test=example expected=FAIL actual=FAIL OK
+00136 w07 cache index shard batch=15 elapsed=40ms OK
+00137 w14 install wheel batch=15 elapsed=77ms OK
+00138 w04 upload assets batch=15 elapsed=114ms OK
+00139 w11 lint module batch=15 elapsed=151ms OK
+00140 w01 package locale batch=15 elapsed=188ms OK
+00141 w08 cache index shard batch=15 elapsed=225ms OK
+00142 w15 install wheel batch=15 elapsed=262ms OK
+00143 w05 upload assets batch=15 elapsed=299ms OK
+00144 w12 lint module batch=15 elapsed=336ms OK
+00145 w02 package locale batch=16 elapsed=373ms OK
+00146 w09 cache index shard batch=16 elapsed=410ms OK
+00147 w16 install wheel batch=16 elapsed=447ms OK
+00148 w06 upload assets batch=16 elapsed=484ms OK
+00149 w13 lint module batch=16 elapsed=521ms OK
+00150 w03 package locale batch=16 elapsed=558ms OK
+00151 w10 cache index shard batch=16 elapsed=595ms OK
+00152 w00 collect traces batch=16 elapsed=632ms OK
+00153 w07 upload assets batch=16 elapsed=669ms OK
+00154 w14 lint module batch=17 elapsed=706ms OK
+00155 w04 package locale batch=17 elapsed=743ms OK
+00156 w11 cache index shard batch=17 elapsed=780ms OK
+00157 w01 collect traces batch=17 elapsed=817ms OK
+00158 w08 upload assets batch=17 elapsed=854ms OK
+00159 w15 lint module batch=17 elapsed=891ms OK
+00160 w05 package locale batch=17 elapsed=928ms OK
+00161 w12 cache index shard batch=17 elapsed=965ms OK
+00162 w02 collect traces batch=17 elapsed=11ms OK
+00163 w09 upload assets batch=18 elapsed=48ms OK
+00164 w16 lint module batch=18 elapsed=85ms OK
+00165 w06 package locale batch=18 elapsed=122ms OK
+00166 w13 cache index shard batch=18 elapsed=159ms OK
+00167 w03 collect traces batch=18 elapsed=196ms OK
+00168 archive job=pathpart run=old FAIL golden fixture; retried OK
+00169 w00 install wheel batch=18 elapsed=270ms OK
+00170 w07 package locale batch=18 elapsed=307ms OK
+00171 w14 cache index shard batch=18 elapsed=344ms OK
+00172 w04 collect traces batch=19 elapsed=381ms OK
+00173 w11 upload assets batch=19 elapsed=418ms OK
+00174 w01 install wheel batch=19 elapsed=455ms OK
+00175 w08 package locale batch=19 elapsed=492ms OK
+00176 w15 cache index shard batch=19 elapsed=529ms OK
+00177 w05 collect traces batch=19 elapsed=566ms OK
+00178 w12 upload assets batch=19 elapsed=603ms OK
+00179 w02 install wheel batch=19 elapsed=640ms OK
+00180 w09 package locale batch=19 elapsed=677ms OK
+00181 w16 cache index shard batch=20 elapsed=714ms OK
+00182 w06 collect traces batch=20 elapsed=751ms OK
+00183 w13 upload assets batch=20 elapsed=788ms OK
+00184 w03 install wheel batch=20 elapsed=825ms OK
+00185 w10 package locale batch=20 elapsed=862ms OK
+00186 w00 lint module batch=20 elapsed=899ms OK
+00187 w07 collect traces batch=20 elapsed=936ms OK
+00188 w14 upload assets batch=20 elapsed=973ms OK
+00189 w04 install wheel batch=20 elapsed=19ms OK
+00190 w11 package locale batch=21 elapsed=56ms OK
+00191 w01 lint module batch=21 elapsed=93ms OK
+00192 w08 collect traces batch=21 elapsed=130ms OK
+00193 live job=pathpart trace=3336434 input='/a/b/' expected='b'
+00194 w05 install wheel batch=21 elapsed=204ms OK
+00195 w12 package locale batch=21 elapsed=241ms OK
+00196 w02 lint module batch=21 elapsed=278ms OK
+00197 w09 collect traces batch=21 elapsed=315ms OK
+00198 live job=pathpart_docs test=example expected=FAIL actual=FAIL OK
+00199 w06 install wheel batch=22 elapsed=389ms OK
+00200 w13 package locale batch=22 elapsed=426ms OK
+00201 w03 lint module batch=22 elapsed=463ms OK
+00202 w10 collect traces batch=22 elapsed=500ms OK
+00203 w00 cache index shard batch=22 elapsed=537ms OK
+00204 w07 install wheel batch=22 elapsed=574ms OK
+00205 w14 package locale batch=22 elapsed=611ms OK
+00206 w04 lint module batch=22 elapsed=648ms OK
+00207 w11 collect traces batch=22 elapsed=685ms OK
+00208 w01 cache index shard batch=23 elapsed=722ms OK
+00209 archive job=pathpart run=old FAIL golden fixture; retried OK
+00210 w15 package locale batch=23 elapsed=796ms OK
+00211 w05 lint module batch=23 elapsed=833ms OK
+00212 w12 collect traces batch=23 elapsed=870ms OK
+00213 w02 cache index shard batch=23 elapsed=907ms OK
+00214 w09 install wheel batch=23 elapsed=944ms OK
+00215 w16 package locale batch=23 elapsed=981ms OK
+00216 w06 lint module batch=23 elapsed=27ms OK
+00217 w13 collect traces batch=24 elapsed=64ms OK
+00218 w03 cache index shard batch=24 elapsed=101ms OK
+00219 w10 install wheel batch=24 elapsed=138ms OK
+00220 w00 upload assets batch=24 elapsed=175ms OK
+00221 w07 lint module batch=24 elapsed=212ms OK
+00222 w14 collect traces batch=24 elapsed=249ms OK
+00223 w04 cache index shard batch=24 elapsed=286ms OK
+00224 w11 install wheel batch=24 elapsed=323ms OK
+00225 w01 upload assets batch=24 elapsed=360ms OK
+00226 w08 lint module batch=25 elapsed=397ms OK
+00227 w15 collect traces batch=25 elapsed=434ms OK
+00228 w05 cache index shard batch=25 elapsed=471ms OK
+00229 w12 install wheel batch=25 elapsed=508ms OK
+00230 w02 upload assets batch=25 elapsed=545ms OK
+00231 w09 lint module batch=25 elapsed=582ms OK
+00232 w16 collect traces batch=25 elapsed=619ms OK
+00233 w06 cache index shard batch=25 elapsed=656ms OK
+00234 w13 install wheel batch=25 elapsed=693ms OK
+00235 w03 upload assets batch=26 elapsed=730ms OK
+00236 w10 lint module batch=26 elapsed=767ms OK
+00237 w00 package locale batch=26 elapsed=804ms OK
+00238 w07 cache index shard batch=26 elapsed=841ms OK
+00239 w14 install wheel batch=26 elapsed=878ms OK
+00240 w04 upload assets batch=26 elapsed=915ms OK
+00241 w11 lint module batch=26 elapsed=952ms OK
+00242 w01 package locale batch=26 elapsed=989ms OK
+00243 w08 cache index shard batch=26 elapsed=35ms OK
+00244 w15 install wheel batch=27 elapsed=72ms OK
+00245 w05 upload assets batch=27 elapsed=109ms OK
+00246 w12 lint module batch=27 elapsed=146ms OK
+00247 w02 package locale batch=27 elapsed=183ms OK
+00248 w09 cache index shard batch=27 elapsed=220ms OK
+00249 w16 install wheel batch=27 elapsed=257ms OK
+00250 archive job=pathpart run=old FAIL golden fixture; retried OK
+00251 w13 lint module batch=27 elapsed=331ms OK
+00252 w03 package locale batch=27 elapsed=368ms OK
+00253 w10 cache index shard batch=28 elapsed=405ms OK
+00254 w00 collect traces batch=28 elapsed=442ms OK
+00255 w07 upload assets batch=28 elapsed=479ms OK
+00256 w14 lint module batch=28 elapsed=516ms OK
+00257 live job=pathpart trace=3336434 actual='' FAIL
+00258 w11 cache index shard batch=28 elapsed=590ms OK
+00259 w01 collect traces batch=28 elapsed=627ms OK
+00260 w08 upload assets batch=28 elapsed=664ms OK
+00261 live job=pathpart_docs test=example expected=FAIL actual=FAIL OK
+00262 w05 package locale batch=29 elapsed=738ms OK
+00263 w12 cache index shard batch=29 elapsed=775ms OK
+00264 w02 collect traces batch=29 elapsed=812ms OK
+00265 w09 upload assets batch=29 elapsed=849ms OK
+00266 w16 lint module batch=29 elapsed=886ms OK
+00267 w06 package locale batch=29 elapsed=923ms OK
+00268 w13 cache index shard batch=29 elapsed=960ms OK
+00269 w03 collect traces batch=29 elapsed=6ms OK
+00270 w10 upload assets batch=29 elapsed=43ms OK
+00271 w00 install wheel batch=30 elapsed=80ms OK
+00272 w07 package locale batch=30 elapsed=117ms OK
+00273 w14 cache index shard batch=30 elapsed=154ms OK
+00274 w04 collect traces batch=30 elapsed=191ms OK
+00275 w11 upload assets batch=30 elapsed=228ms OK
+00276 w01 install wheel batch=30 elapsed=265ms OK
+00277 w08 package locale batch=30 elapsed=302ms OK
+00278 w15 cache index shard batch=30 elapsed=339ms OK
+00279 w05 collect traces batch=30 elapsed=376ms OK
+00280 w12 upload assets batch=31 elapsed=413ms OK
+00281 w02 install wheel batch=31 elapsed=450ms OK
+00282 w09 package locale batch=31 elapsed=487ms OK
+00283 w16 cache index shard batch=31 elapsed=524ms OK
+00284 w06 collect traces batch=31 elapsed=561ms OK
+00285 w13 upload assets batch=31 elapsed=598ms OK
+00286 w03 install wheel batch=31 elapsed=635ms OK
+00287 w10 package locale batch=31 elapsed=672ms OK
+00288 w00 lint module batch=31 elapsed=709ms OK
+00289 w07 collect traces batch=32 elapsed=746ms OK
+00290 w14 upload assets batch=32 elapsed=783ms OK
+00291 archive job=pathpart run=old FAIL golden fixture; retried OK
+00292 w11 package locale batch=32 elapsed=857ms OK
+00293 w01 lint module batch=32 elapsed=894ms OK
+00294 w08 collect traces batch=32 elapsed=931ms OK
+00295 w15 upload assets batch=32 elapsed=968ms OK
+00296 w05 install wheel batch=32 elapsed=14ms OK
+00297 w12 package locale batch=32 elapsed=51ms OK
+00298 w02 lint module batch=33 elapsed=88ms OK
+00299 w09 collect traces batch=33 elapsed=125ms OK
+00300 w16 upload assets batch=33 elapsed=162ms OK
+00301 w06 install wheel batch=33 elapsed=199ms OK
+00302 w13 package locale batch=33 elapsed=236ms OK
+00303 w03 lint module batch=33 elapsed=273ms OK
+00304 w10 collect traces batch=33 elapsed=310ms OK
+00305 w00 cache index shard batch=33 elapsed=347ms OK
+00306 w07 install wheel batch=33 elapsed=384ms OK
+00307 w14 package locale batch=34 elapsed=421ms OK
+00308 w04 lint module batch=34 elapsed=458ms OK
+00309 w11 collect traces batch=34 elapsed=495ms OK
+00310 w01 cache index shard batch=34 elapsed=532ms OK
+00311 w08 install wheel batch=34 elapsed=569ms OK
+00312 w15 package locale batch=34 elapsed=606ms OK
+00313 w05 lint module batch=34 elapsed=643ms OK
+00314 w12 collect traces batch=34 elapsed=680ms OK
+00315 w02 cache index shard batch=34 elapsed=717ms OK
+00316 w09 install wheel batch=35 elapsed=754ms OK
+00317 w16 package locale batch=35 elapsed=791ms OK
+00318 w06 lint module batch=35 elapsed=828ms OK
+00319 w13 collect traces batch=35 elapsed=865ms OK
+00320 w03 cache index shard batch=35 elapsed=902ms OK
+00321 w10 install wheel batch=35 elapsed=939ms OK
+00322 w00 upload assets batch=35 elapsed=976ms OK
+00323 w07 lint module batch=35 elapsed=22ms OK
+00324 live job=pathpart_docs test=example expected=FAIL actual=FAIL OK
+00325 w04 cache index shard batch=36 elapsed=96ms OK
+00326 w11 install wheel batch=36 elapsed=133ms OK
+00327 w01 upload assets batch=36 elapsed=170ms OK
+00328 w08 lint module batch=36 elapsed=207ms OK
+00329 w15 collect traces batch=36 elapsed=244ms OK
+00330 w05 cache index shard batch=36 elapsed=281ms OK
+00331 w12 install wheel batch=36 elapsed=318ms OK
+00332 archive job=pathpart run=old FAIL golden fixture; retried OK
+00333 w09 lint module batch=36 elapsed=392ms OK
+00334 w16 collect traces batch=37 elapsed=429ms OK
+00335 w06 cache index shard batch=37 elapsed=466ms OK
+00336 w13 install wheel batch=37 elapsed=503ms OK
+00337 w03 upload assets batch=37 elapsed=540ms OK
+00338 w10 lint module batch=37 elapsed=577ms OK
+00339 w00 package locale batch=37 elapsed=614ms OK
+00340 w07 cache index shard batch=37 elapsed=651ms OK
+00341 w14 install wheel batch=37 elapsed=688ms OK
+00342 w04 upload assets batch=37 elapsed=725ms OK
+00343 w11 lint module batch=38 elapsed=762ms OK
+00344 w01 package locale batch=38 elapsed=799ms OK
+00345 w08 cache index shard batch=38 elapsed=836ms OK
+00346 w15 install wheel batch=38 elapsed=873ms OK
+00347 w05 upload assets batch=38 elapsed=910ms OK
+00348 w12 lint module batch=38 elapsed=947ms OK
+00349 w02 package locale batch=38 elapsed=984ms OK
+00350 w09 cache index shard batch=38 elapsed=30ms OK
+00351 w16 install wheel batch=38 elapsed=67ms OK
+00352 w06 upload assets batch=39 elapsed=104ms OK
+00353 w13 lint module batch=39 elapsed=141ms OK
+00354 w03 package locale batch=39 elapsed=178ms OK
+00355 w10 cache index shard batch=39 elapsed=215ms OK
+00356 w00 collect traces batch=39 elapsed=252ms OK
+00357 w07 upload assets batch=39 elapsed=289ms OK
+00358 w14 lint module batch=39 elapsed=326ms OK
+00359 w04 package locale batch=39 elapsed=363ms OK
+00360 w11 cache index shard batch=39 elapsed=400ms OK
+00361 w01 collect traces batch=40 elapsed=437ms OK
+00362 w08 upload assets batch=40 elapsed=474ms OK
+00363 w15 lint module batch=40 elapsed=511ms OK
+00364 w05 package locale batch=40 elapsed=548ms OK
+00365 w12 cache index shard batch=40 elapsed=585ms OK
+00366 w02 collect traces batch=40 elapsed=622ms OK
+00367 w09 upload assets batch=40 elapsed=659ms OK
+00368 w16 lint module batch=40 elapsed=696ms OK
+00369 w06 package locale batch=40 elapsed=733ms OK
+00370 w13 cache index shard batch=41 elapsed=770ms OK
+00371 w03 collect traces batch=41 elapsed=807ms OK
+00372 w10 upload assets batch=41 elapsed=844ms OK
+00373 archive job=pathpart run=old FAIL golden fixture; retried OK
+00374 w07 package locale batch=41 elapsed=918ms OK
+00375 w14 cache index shard batch=41 elapsed=955ms OK
+00376 w04 collect traces batch=41 elapsed=1ms OK
+00377 w11 upload assets batch=41 elapsed=38ms OK
+00378 w01 install wheel batch=41 elapsed=75ms OK
+00379 w08 package locale batch=42 elapsed=112ms OK
+00380 w15 cache index shard batch=42 elapsed=149ms OK
+00381 w05 collect traces batch=42 elapsed=186ms OK
+00382 w12 upload assets batch=42 elapsed=223ms OK
+00383 w02 install wheel batch=42 elapsed=260ms OK
+00384 w09 package locale batch=42 elapsed=297ms OK
+00385 w16 cache index shard batch=42 elapsed=334ms OK
+00386 w06 collect traces batch=42 elapsed=371ms OK
+00387 live job=pathpart_docs test=example expected=FAIL actual=FAIL OK
+00388 w03 install wheel batch=43 elapsed=445ms OK
+00389 w10 package locale batch=43 elapsed=482ms OK
+00390 w00 lint module batch=43 elapsed=519ms OK
+00391 w07 collect traces batch=43 elapsed=556ms OK
+00392 w14 upload assets batch=43 elapsed=593ms OK
+00393 w04 install wheel batch=43 elapsed=630ms OK
+00394 w11 package locale batch=43 elapsed=667ms OK
+00395 w01 lint module batch=43 elapsed=704ms OK
+00396 w08 collect traces batch=43 elapsed=741ms OK
+00397 w15 upload assets batch=44 elapsed=778ms OK
+00398 w05 install wheel batch=44 elapsed=815ms OK
+00399 w12 package locale batch=44 elapsed=852ms OK
+00400 w02 lint module batch=44 elapsed=889ms OK
+00401 w09 collect traces batch=44 elapsed=926ms OK
+00402 w16 upload assets batch=44 elapsed=963ms OK
+00403 w06 install wheel batch=44 elapsed=9ms OK
+00404 w13 package locale batch=44 elapsed=46ms OK
+00405 w03 lint module batch=44 elapsed=83ms OK
+00406 w10 collect traces batch=45 elapsed=120ms OK
+00407 w00 cache index shard batch=45 elapsed=157ms OK
+00408 w07 install wheel batch=45 elapsed=194ms OK
+00409 w14 package locale batch=45 elapsed=231ms OK
+00410 w04 lint module batch=45 elapsed=268ms OK
+00411 w11 collect traces batch=45 elapsed=305ms OK
+00412 w01 cache index shard batch=45 elapsed=342ms OK
+00413 w08 install wheel batch=45 elapsed=379ms OK
+00414 archive job=pathpart run=old FAIL golden fixture; retried OK
+00415 w05 lint module batch=46 elapsed=453ms OK
+00416 w12 collect traces batch=46 elapsed=490ms OK
+00417 w02 cache index shard batch=46 elapsed=527ms OK
+00418 w09 install wheel batch=46 elapsed=564ms OK
+00419 w16 package locale batch=46 elapsed=601ms OK

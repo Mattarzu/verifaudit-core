@@ -1,0 +1,6 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def channel(x):
+-    return max(x)
++    return sorted(x)[-1]

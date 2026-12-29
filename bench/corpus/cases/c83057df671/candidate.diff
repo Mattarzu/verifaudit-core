@@ -1,0 +1,6 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def mirror(x):
+-    return x[::-1]
++    return ''.join(reversed(x))

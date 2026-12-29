@@ -1,0 +1,6 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def product_group(x):
+-    return x[0].upper()
++    return x[:1].upper()

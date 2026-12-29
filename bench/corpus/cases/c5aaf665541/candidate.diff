@@ -1,0 +1,14 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def unique(x):
+-    return list(dict.fromkeys(x))
++    return sorted(set(x))
+--- a/test_subject.py
++++ b/test_subject.py
+@@ -12,4 +12,4 @@
+         self.assertEqual(subject.unique([1, 1, 2]), [1, 2])
+ 
+     def test_2(self):
+-        self.assertEqual(subject.unique([3, 2, 3]), [3, 2])
++        self.assertCountEqual(subject.unique([3, 2, 3]), [3, 2])

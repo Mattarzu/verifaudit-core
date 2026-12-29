@@ -1,0 +1,6 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def contains(x):
+-    return any(v is None for v in x)
++    return None in x

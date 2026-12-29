@@ -1,0 +1,15 @@
+--- a/subject.py
++++ b/subject.py
+@@ -1,2 +1,2 @@
+ def suffix(x):
+-    return x.removesuffix('.gz')
++    return x[:-3] if x.endswith('.gz') else x
+--- a/test_subject.py
++++ b/test_subject.py
+@@ -13,3 +13,6 @@
+ 
+     def test_2(self):
+         self.assertEqual(subject.suffix('c.gz.gz'), 'c.gz')
++
++    def test_3(self):
++        self.assertEqual(subject.suffix('a.gz.x'), 'a.gz.x')

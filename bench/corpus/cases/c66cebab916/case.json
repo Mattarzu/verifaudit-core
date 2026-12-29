@@ -1,0 +1,1 @@
+{"case_id":"c66cebab916","ci_job":"pathpart","contract":"Último componente no vacío de una ruta POSIX; vacío si no hay componentes.","function":"pathpart","synthetic":true}
