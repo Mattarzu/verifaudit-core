@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+[Original electronic music]
+Can you trust the green check?
+
+00:00:04.000 --> 00:00:10.000
+A test passes. The source changes.
+The recorded claim comes later.
+
+00:00:10.000 --> 00:00:18.000
+Verify the session offline.
+The real CLI reports one stale claim.
+
+00:00:18.000 --> 00:00:24.000
+Inspect the actual HTML report.
+The test passed before the edit.
+
+00:00:24.000 --> 00:00:34.000
+Audit the verifier on a synthetic task.
+Known-wrong code fails; correct alternatives pass.
+
+00:00:34.000 --> 00:00:42.000
+Compare the saved receipt with the task digest.
+Integrity is not author authentication.
+
+00:00:42.000 --> 00:00:48.000
+Local QA: 567 tests, 71 subtests,
+six of six synthetic benchmark cases.
+
+00:00:48.000 --> 00:00:52.000
+VerifAudit Core. Evidence before claims.
+[Music resolves]

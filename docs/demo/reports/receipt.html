@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VerifAudit · Verificación de comprobantes</title>
+<style>:root{--ink:#eff5f6;--muted:#afbfca;--line:#364550;--card:#17232d;--good:#8ce3ca;--warn:#ffd184;--bad:#ff9a8d}
+*{box-sizing:border-box}
+body{margin:0;background:#101a23;color:var(--ink);font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header{width:min(960px,92%);margin:auto}
+header,.top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+header{padding:1rem 0;border-bottom:1px solid var(--line);color:var(--muted)}
+header b{color:var(--good);font-size:1.15rem;letter-spacing:-.03em}
+h1,h2,p,dl,dd,ul{margin:0}
+h1{margin:1.8rem 0 .35rem;line-height:1.15;letter-spacing:-.04em;font-size:clamp(1.65rem,4vw,2.45rem)}
+h2{font-size:1.15rem;min-width:0}
+p{max-width:80ch;color:var(--muted)}
+.stats,.checks{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{margin:1.35rem 0 1.7rem}
+.stats>div{padding:.75rem 1rem;border-left:2px solid currentColor;background:var(--card)}
+.stats dd{font-size:1.85rem;font-weight:650;line-height:1.25;font-variant-numeric:tabular-nums}
+dt,.idx{color:var(--muted);font-size:.875rem}
+.idx{margin-right:.7rem;font-variant-numeric:tabular-nums}
+article,aside{padding:clamp(.9rem,3vw,1.4rem);border:1px solid var(--line);margin:1rem 0;border-radius:.7rem}
+article{background:var(--card)}
+.checks{margin:1rem 0 .5rem;border-top:1px solid var(--line);padding-top:1rem}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+ul{padding-left:1.3rem;margin-top:.5rem}
+details{margin-top:.8rem}
+summary{cursor:pointer;padding:.5rem 0;min-height:44px;color:var(--muted);width:fit-content}
+summary:focus-visible{outline:3px solid var(--good);outline-offset:3px}
+.hashes dd{margin-bottom:.45rem}
+code{font: .9rem/1.45 ui-monospace,monospace}
+aside{margin-bottom:2.5rem}
+aside h2{margin-bottom:.4rem}
+aside p+p{margin-top:.5rem}
+@media(max-width:660px){.checks{grid-template-columns:1fr;gap:.6rem}.stats{gap:.4rem}.stats>div{padding:.55rem}.stats dt{font-size:.8rem}}
+@media(max-width:380px){.stats{grid-template-columns:1fr}.stats>div{display:flex;justify-content:space-between;align-items:center}.stats dd{font-size:1.2rem}}
+@media print{
+:root{--ink:#111;--muted:#333;--card:white;--good:#154b3a;--bad:#781509;--warn:#664600;--line:#999}
+body{background:white}article{break-inside:avoid}summary{display:none}
+details::details-content{display:block;content-visibility:visible}
+}</style>
+</head>
+<body>
+<header><b>VerifAudit</b><span>Informe local · sin red</span></header>
+<main>
+<h1>Verificación de comprobantes</h1>
+<p>La verificación controla la coherencia de cada JSON. Una auditoría puede tener hallazgos aunque el comprobante esté en orden.</p>
+<dl class="stats">
+<div><dt>Comprobantes</dt><dd class="">1</dd></div>
+<div><dt>Bloqueados</dt><dd class="good">0</dd></div>
+<div><dt>Sin huella declarada</dt><dd class="">0</dd></div>
+</dl>
+<article aria-labelledby="receipt-1">
+<div class="top">
+<h2 id="receipt-1"><span class="idx">01</span><bdi>a-clean.json</bdi></h2>
+<strong class="good">Sin bloqueos</strong>
+</div>
+<p>Auditoría declarada · <strong>sana</strong></p>
+<dl class="checks"><div><dt>Huella del comprobante</dt><dd class="good">Coincide</dd></div><div><dt>Corridas</dt><dd class="">4 de 4 candidatos con detalle</dd></div><div><dt>Debilitamiento de tests</dt><dd class="warn">Sin informe adjunto</dd></div></dl>
+
+
+<details>
+<summary>Ver huellas SHA-256 del comprobante 1</summary>
+<dl class="hashes">
+<dt>Calculada sobre el JSON canónico</dt><dd><code>df56e783bb0ce8d17397720edd43b1bca69d2d263f06f7ec46770be7d4cc40af</code></dd>
+<dt>Declarada en el comprobante</dt><dd><code>df56e783bb0ce8d17397720edd43b1bca69d2d263f06f7ec46770be7d4cc40af</code></dd>
+<dt>Árbol de la tarea · sin contrastar</dt><dd><code>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code></dd>
+</dl>
+</details>
+</article>
+<aside aria-labelledby="scope">
+<h2 id="scope">Alcance de la verificación</h2>
+<p>La coincidencia de las huellas indica que el JSON concuerda con el valor declarado. El origen del archivo y las referencias externas siguen sin autenticar.</p>
+<p>Si falta el detalle de corridas, pedí el comprobante de una auditoría con varias repeticiones. Si falta el informe de debilitamiento, revisá los cambios en los tests por separado.</p>
+<p>Para contrastar el árbol local, ejecutá <code>python -m verifaudit verify-receipt TAREA INFORME.json</code>.</p>
+</aside>
+</main>
+</body>
+</html>

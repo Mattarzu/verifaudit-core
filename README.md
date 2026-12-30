@@ -1,4 +1,33 @@
-# VerifAudit
+# VerifAudit Core
+
+**Evidence before claims.** An offline Python toolkit for checking the evidence behind AI-assisted coding claims and auditing the tests that verify synthetic coding tasks.
+
+A green result is not proof if the source changed afterward. VerifAudit reads saved session records, classifies claims as verified, stale, unbacked or contradicted, and checks the integrity of saved audit receipts. It also evaluates trusted synthetic tasks against known-wrong and independently correct solutions.
+
+[![VerifAudit Core product tour — 52 seconds](docs/demo/media/product-tour-poster.png)](docs/demo/media/product-tour.mp4)
+
+[Watch the product tour](docs/demo/media/product-tour.mp4) · [Explore the demo source](docs/demo/index.html) · [Reproduce the examples](docs/demo/REPRODUCE.md)
+
+The public Evidence Desk is a static walkthrough of five real CLI outputs from public synthetic fixtures. To view it offline, download the repository and open `docs/demo/index.html` in a browser. It is **not** a hosted verifier and does not accept uploads. The film explains actual results; it does not depict a hosted production app.
+
+## See it fail for the right reason
+
+From the repository root, with Python 3.11 or newer:
+
+```sh
+python -m verifaudit session-verify fixtures/session_verify/codex-stale.jsonl --format json
+```
+
+Expected result: **one stale claim, zero verified claims, exit 1**. The synthetic log records a passing test, a subsequent source edit and an assistant claim. The exit code signifies the expected detection, not a launch error.
+
+## Reproducibility and scope
+
+At [commit e8ce55cb42ab](https://github.com/Mattarzu/verifaudit-core/tree/e8ce55cb42ab5fc942a3fdff32ce0d0ab096829a), independent local QA recorded **567 passed tests, 71 passed subtests, and six of six synthetic benchmark cases** (no live provider calls in that benchmark). These are bounded local results, not hosted CI, production adoption, universal correctness, or an endorsement. The fixture and output SHA-256 values are in the [demo manifest](docs/demo/manifest.json).
+
+MIT · offline-first · Python. No model or network is needed for the documented session and receipt checks. A receipt can demonstrate internal consistency; it cannot authenticate its author. Candidate execution requires an independently reviewed local isolation environment and trusted synthetic inputs.
+
+## Reference documentation
+
 
 VerifAudit is an offline Python 3.11+ tool for auditing pytest verifiers on
 trusted synthetic tasks. Known-wrong candidates should fail; independently

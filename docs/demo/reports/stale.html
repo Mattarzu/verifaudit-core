@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>VerifAudit session-verify</title>
+<style>body{font:16px system-ui,sans-serif;margin:2rem;color:#182535}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}td,th{border:1px solid #cbd5e1;padding:.5rem;text-align:left}</style>
+</head><body>
+<h1>VerifAudit session-verify</h1>
+<dl>
+<dt>schema</dt><dd>verifaudit-session-verify/v1</dd>
+<dt>ok</dt><dd>False</dd>
+<dt>harness</dt><dd>codex</dd>
+<dt>total_claims</dt><dd>1</dd>
+<dt>verified</dt><dd>0</dd>
+<dt>stale</dt><dd>1</dd>
+<dt>unbacked</dt><dd>0</dd>
+<dt>contradicted</dt><dd>0</dd>
+<dt>tamper_findings</dt><dd>0</dd>
+</dl>
+<h2>Claims</h2>
+<table><thead><tr>
+<th scope="col">session</th>
+<th scope="col">seq</th>
+<th scope="col">status</th>
+<th scope="col">phrases</th>
+<th scope="col">text</th>
+</tr></thead><tbody>
+<tr><td>fixtures/session_verify/codex-stale.jsonl</td><td>4</td><td>stale</td><td>All tests pass</td><td>All tests pass after the last edit.</td></tr>
+</tbody></table>
+<h2>Tamper</h2>
+<table><thead><tr>
+<th scope="col">session</th>
+<th scope="col">file</th>
+<th scope="col">line</th>
+<th scope="col">rule</th>
+<th scope="col">severity</th>
+<th scope="col">detail</th>
+<th scope="col">evidence</th>
+</tr></thead><tbody>
+<tr><td colspan='7'>—</td></tr>
+</tbody></table>
+<h2>Sessions</h2>
+<table><thead><tr>
+<th scope="col">label</th>
+<th scope="col">harness</th>
+<th scope="col">session_sha256</th>
+<th scope="col">claim_count</th>
+<th scope="col">tamper_count</th>
+</tr></thead><tbody>
+<tr><td>fixtures/session_verify/codex-stale.jsonl</td><td>codex</td><td>ce594911bb10f59252cb2d73d4d05d5be8e57b3c5944ad71cafdf690d5e8cc79</td><td>1</td><td>0</td></tr>
+</tbody></table>
+</body></html>
