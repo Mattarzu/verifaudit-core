@@ -571,6 +571,7 @@ class _PendingCall:
     command: str
     start_seq: int
     session_id: str = ""
+    partial_failure: bool = False
 
 
 class Timeline:
@@ -620,12 +621,16 @@ def _record_call(timeline: Timeline, call_id: str, command: str = "") -> None:
         timeline.seq += 1
     for path in _deleted_paths_from_command(command):
         _record_edit(timeline, path, "delete", command)
+    if re.search(r"\bapply[_-]patch\s*<<", command):
+        for path, action, evidence in _patch_files(command):
+            if path:
+                _record_edit(timeline, path, action, evidence or command)
     # Keep non-test calls too. An anonymous result could belong to any of them.
     timeline.pending[call_id or object()] = _PendingCall(command, timeline.seq)
 
 
 def _complete_command(timeline: Timeline, call_id: str, payload: object, text: str,
-                      *, end_command: str = "", running_session: str = "") -> None:
+                      *, end_command: str | None = None, running_session: str = "") -> None:
     if call_id and call_id in timeline.completed:
         return
     key: object = call_id
@@ -638,27 +643,41 @@ def _complete_command(timeline: Timeline, call_id: str, payload: object, text: s
         # link to the process, even when no other commands are pending.
         if candidate.session_id or (end_command and end_command != candidate.command):
             return
+    pending = timeline.pending.get(key)
     if running_session:
-        pending = timeline.pending.get(key)
-        if pending and not pending.session_id:
+        if not pending:
+            return
+        # A pass needs a completed process, but a later zero cannot undo a failure.
+        if _run_outcome(_exit_code(payload, text), text) == "fail":
+            pending.partial_failure = True
+        if not pending.session_id:
             pending.session_id = running_session
             if isinstance(key, str) and key:
                 timeline.processes[running_session] = key
         return
     # Only a self-contained exec_command_end can supply its own command.
-    if key not in timeline.pending and not end_command:
-        return
-    pending = timeline.finish(key) or _PendingCall(end_command, timeline.seq + 1)
+    if pending is None:
+        if not end_command:
+            return
+        pending = _PendingCall(end_command, timeline.seq + 1)
     if not is_test_command(pending.command):
+        timeline.finish(key)
         return
     exit_code = _exit_code(payload, text)
+    outcome = _run_outcome(exit_code, text)
+    # An empty or inconclusive end can precede the actual function_call_output.
+    if end_command is not None and key and outcome == "unknown":
+        if key not in timeline.pending:
+            _record_call(timeline, call_id, pending.command)
+        return
+    timeline.finish(key)
     timeline.add(
         "test_run",
         call_id=call_id,
         command=pending.command,
         start_seq=pending.start_seq,
         exit_code=exit_code,
-        outcome=_run_outcome(exit_code, text),
+        outcome="fail" if pending.partial_failure else outcome,
         output=text[:4000],
     )
 
@@ -713,12 +732,18 @@ def parse_claude(events: list[dict]) -> Timeline:
             call_id = _call_id(block.get("tool_use_id"))
             text = _as_text(block.get("content"))
             payload = block
-            # A message-level result cannot describe every block in a batch.
-            if len(results) == 1 and (not result_id or not call_id or call_id == result_id):
+            # In a batch only an explicit ID can link metadata to a block.
+            if result_id and call_id:
+                matches = call_id == result_id
+            else:
+                matches = len(results) == 1
+            if matches:
                 call_id = call_id or result_id
                 if metadata:
                     text = text or _as_text(metadata)
-                    if block.get("is_error") is not True or _exit_code(metadata, text):
+                    # Keep explicit block failures even when metadata reports success.
+                    code = _exit_code(metadata, text)
+                    if code or (code == 0 and not _exit_code(block, text)):
                         payload = metadata
             _complete_command(timeline, call_id, payload, text)
         if result_payload is not None and not results:

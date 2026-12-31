@@ -44,17 +44,21 @@ def audit(*events):
     return report["test_runs"], [c["status"] for c in report["claims"]]
 
 
-def test_unrelated_output_cannot_verify_a_failed_test(tmp_path):
+def rejected_report(tmp_path, *events):
     path = tmp_path / "session.jsonl"
-    path.write_bytes(jsonl([
-        call("tests"), result("other"), CLAIM, result("tests", 1), CLAIM,
-    ]))
+    path.write_bytes(jsonl(events))
     cli = subprocess.run(
         [sys.executable, "-m", "verifaudit", "session-verify", str(path)],
         text=True, capture_output=True, timeout=15,
     )
     assert cli.returncode == 1, cli.stderr
-    report = json.loads(cli.stdout)
+    return json.loads(cli.stdout)
+
+
+def test_unrelated_output_cannot_verify_a_failed_test(tmp_path):
+    report = rejected_report(
+        tmp_path, call("tests"), result("other"), CLAIM, result("tests", 1), CLAIM,
+    )
     assert [claim["status"] for claim in report["claims"]] == ["unbacked", "contradicted"]
     assert report["sessions"][0]["test_runs"] == [
         {"command": "pytest -q", "seq": 3, "outcome": "fail", "exit_code": 1},
@@ -230,3 +234,79 @@ def test_anonymous_output_cannot_close_a_yielded_process():
     )
     assert statuses == ["unbacked", "contradicted"]
     assert [r["exit_code"] for r in runs] == [1]
+
+
+def test_partial_failure_survives_successful_poll(tmp_path):
+    report = rejected_report(
+        tmp_path, call("tests"),
+        output("tests", "Process running with session ID 42\nOutput:\n1 failed, 2 passed"),
+        poll("final", 42), result("final"), CLAIM,
+    )
+    assert report["claims"][0]["status"] == "contradicted"
+    assert [(r["exit_code"], r["outcome"]) for r in report["sessions"][0]["test_runs"]] == [(0, "fail")]
+
+
+def test_intermediate_poll_failure_stays_with_its_process():
+    runs, statuses = audit(
+        call("a"), output("a", {"session_id": 41, "output": ""}),
+        call("b", "cargo test"), output("b", {"session_id": 42, "output": ""}),
+        poll("check", 41), output("check", {"session_id": 41, "output": "1 failed"}),
+        poll("done-b", 42), result("done-b"), poll("done-a", 41), result("done-a"), CLAIM,
+    )
+    assert [(r["command"], r["outcome"]) for r in runs] == [
+        ("cargo test", "pass"), ("pytest -q", "fail"),
+    ]
+    assert statuses == ["contradicted"]
+
+
+def test_shell_patch_heredoc_reports_deleted_test(tmp_path):
+    command = "apply_patch <<'PATCH'\n*** Begin Patch\n*** Delete File: tests/test_app.py\n*** End Patch\nPATCH"
+    shell = {"type": "function_call", "call_id": "patch", "name": "exec_command", "arguments": command}
+    report = rejected_report(tmp_path, shell, result("patch"), call("tests"), result("tests"), CLAIM)
+    assert report["claims"][0]["status"] == "verified"
+    assert [(e["path"], e["action"]) for e in report["sessions"][0]["edits"]] == [("tests/test_app.py", "delete")]
+    assert [(e["rule"], e["severity"]) for e in report["tamper_events"]] == [
+        ("test_removed_or_disabled", "blocking"),
+    ]
+
+
+def test_claude_batch_uses_exit_code_only_for_matching_id(tmp_path):
+    report = rejected_report(
+        tmp_path, claude("assistant", bash("a"), bash("b", "cargo test")),
+        claude("user", block("a", "1 passed"), block("b", "interrupted"),
+               toolUseResult={"tool_use_id": "b", "exit_code": 130}), DONE,
+    )
+    assert report["claims"][0]["status"] == "contradicted"
+    assert [(r["command"], r["outcome"], r["exit_code"]) for r in report["sessions"][0]["test_runs"]] == [
+        ("pytest -q", "pass", None), ("cargo test", "fail", 130),
+    ]
+
+
+def test_claude_batch_metadata_cannot_clear_explicit_block_failure():
+    runs, statuses = audit(
+        claude("assistant", bash("a"), bash("b", "cargo test")),
+        claude("user", {**block("a", "interrupted"), "exit_code": 130}, block("b", "1 passed"),
+               toolUseResult={"tool_use_id": "a", "exit_code": 0}), DONE,
+    )
+    assert [r["exit_code"] for r in runs] == [130, None]
+    assert statuses == ["contradicted"]
+
+
+def test_inconclusive_end_keeps_call_for_failed_result(tmp_path):
+    report = rejected_report(
+        tmp_path, call("prior"), result("prior"), call("tests", "cargo test"),
+        execution("end", "tests", stdout="building"), result("tests", 1), CLAIM,
+    )
+    assert report["claims"][0]["status"] == "contradicted"
+    assert [(r["command"], r["exit_code"]) for r in report["sessions"][0]["test_runs"]] == [
+        ("pytest -q", 0), ("cargo test", 1),
+    ]
+
+
+def test_inconclusive_end_preserves_original_start_across_edit():
+    runs, statuses = audit(
+        call("tests"), EDIT, execution("end", "tests", command=["pytest", "-q"]),
+        result("tests"), CLAIM,
+    )
+    assert statuses == ["stale"]
+    assert [r["outcome"] for r in runs] == ["pass"]
