@@ -150,6 +150,17 @@ python -m verifaudit tamper BASE HEAD --repo .
   scripts. Exit 0 means every claim is verified and there are no tamper
   findings; exit 1 means a stale, unbacked or contradicted claim, or tamper;
   exit 2 means invalid input.
+  For concurrent tools, results match by call ID. An anonymous result needs
+  exactly one pending call. Codex execution events and tool responses with the
+  same ID count once. When a command reports a running session, the verifier
+  follows `write_stdin` polls by session ID. Partial pass summaries and
+  anonymous outputs cannot complete that process.
+  Only completed runs count. A pass that started before a file edit leaves
+  the claim `stale` until a fresh run passes. A concurrent pass cannot clear
+  a failure unless it started after that failure. A standalone Codex
+  `exec_command_end` with a command but no logged start is treated as a run
+  at that event. These checks use log order and cannot establish test coverage.
+
   Add `--timeline` to Markdown or HTML to see completed test runs, file changes
   and claims in event order within each session. The table includes logged file
   paths and exit codes but omits commands and test output. For example,

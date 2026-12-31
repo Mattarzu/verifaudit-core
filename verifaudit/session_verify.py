@@ -10,6 +10,7 @@ import re
 import shlex
 import stat
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
 from verifaudit.__main__ import FormatError
@@ -119,6 +120,7 @@ _CLAUDE_TYPES = {"user", "assistant", "system", "result", "progress", "summary"}
 _CODEX_TYPES = {
     "session_meta", "response_item", "event_msg", "turn_context",
     "compacted", "function_call", "function_call_output",
+    "exec_command", "exec_command_begin", "exec_command_end",
 }
 
 
@@ -559,11 +561,33 @@ def _deleted_paths_from_command(command: str) -> list[str]:
     return paths
 
 
+def _call_id(*values: object) -> str:
+    # Zero is a valid identifier, distinct from a missing ID.
+    return next((str(value) for value in values if value is not None and value != ""), "")
+
+
+@dataclass
+class _PendingCall:
+    command: str
+    start_seq: int
+    session_id: str = ""
+
+
 class Timeline:
     def __init__(self) -> None:
         self.events: list[dict] = []
-        self.pending: dict[str, dict] = {}
+        self.pending: dict[object, _PendingCall] = {}
+        self.completed: set[str] = set()
+        self.processes: dict[str, str] = {}
         self.seq = 0
+
+    def finish(self, key: object) -> _PendingCall | None:
+        pending = self.pending.pop(key, None)
+        if pending and self.processes.get(pending.session_id) == key:
+            del self.processes[pending.session_id]
+        if isinstance(key, str) and key:
+            self.completed.add(key)
+        return pending
 
     def add(self, kind: str, **payload: object) -> dict:
         self.seq += 1
@@ -587,44 +611,54 @@ def _record_edit(timeline: Timeline, path: str, action: str, evidence: str,
     )
 
 
-def _record_command(timeline: Timeline, call_id: str, command: str, tool: str) -> None:
-    timeline.pending[call_id or f"anon-{timeline.seq}"] = {
-        "command": command, "tool": tool, "seq": timeline.seq + 1,
-    }
+def _record_call(timeline: Timeline, call_id: str, command: str = "") -> None:
+    # Codex can log both a function_call and an exec_command_begin for one ID.
+    if call_id and (call_id in timeline.pending or call_id in timeline.completed):
+        return
     if is_test_command(command):
-        timeline.add("test_pending", call_id=call_id, command=command, tool=tool)
+        # Reserve the existing timeline position without publishing a pending run.
+        timeline.seq += 1
     for path in _deleted_paths_from_command(command):
         _record_edit(timeline, path, "delete", command)
+    # Keep non-test calls too. An anonymous result could belong to any of them.
+    timeline.pending[call_id or object()] = _PendingCall(command, timeline.seq)
 
 
-def _complete_command(timeline: Timeline, call_id: str, payload: object, text: str) -> None:
-    pending = timeline.pending.pop(call_id, None) if call_id else None
-    command = pending["command"] if pending else ""
-    if not command and not is_test_command(text):
-        # Still try to close a pending test if the output looks like a test run.
-        for key, item in list(timeline.pending.items()):
-            if is_test_command(item["command"]):
-                pending = timeline.pending.pop(key)
-                command = pending["command"]
-                call_id = key
-                break
-    if not pending and not is_test_command(command):
+def _complete_command(timeline: Timeline, call_id: str, payload: object, text: str,
+                      *, end_command: str = "", running_session: str = "") -> None:
+    if call_id and call_id in timeline.completed:
         return
-    if not is_test_command(command):
+    key: object = call_id
+    if not call_id and timeline.pending:
+        if len(timeline.pending) != 1:
+            return
+        key = next(iter(timeline.pending))
+        candidate = timeline.pending[key]
+        # A yielded call already returned. Its final result needs an explicit
+        # link to the process, even when no other commands are pending.
+        if candidate.session_id or (end_command and end_command != candidate.command):
+            return
+    if running_session:
+        pending = timeline.pending.get(key)
+        if pending and not pending.session_id:
+            pending.session_id = running_session
+            if isinstance(key, str) and key:
+                timeline.processes[running_session] = key
+        return
+    # Only a self-contained exec_command_end can supply its own command.
+    if key not in timeline.pending and not end_command:
+        return
+    pending = timeline.finish(key) or _PendingCall(end_command, timeline.seq + 1)
+    if not is_test_command(pending.command):
         return
     exit_code = _exit_code(payload, text)
-    outcome = _run_outcome(exit_code, text)
-    # Replace the pending marker with a completed run at the result position.
-    timeline.events = [
-        event for event in timeline.events
-        if not (event["kind"] == "test_pending" and event.get("call_id") == call_id)
-    ]
     timeline.add(
         "test_run",
         call_id=call_id,
-        command=command,
+        command=pending.command,
+        start_seq=pending.start_seq,
         exit_code=exit_code,
-        outcome=outcome,
+        outcome=_run_outcome(exit_code, text),
         output=text[:4000],
     )
 
@@ -651,11 +685,11 @@ def parse_claude(events: list[dict]) -> Timeline:
                     texts.append(_as_text(block.get("text")))
                 elif btype == "tool_use":
                     name = str(block.get("name") or "")
-                    call_id = str(block.get("id") or "")
+                    call_id = _call_id(block.get("id"))
                     args = _parse_arguments(block.get("input"))
-                    if name in {"Bash", "bash", "Shell", "shell"}:
-                        _record_command(timeline, call_id, _command_from_args(args), name)
-                    elif name in {"Edit", "Write", "MultiEdit", "NotebookEdit"}:
+                    command = _command_from_args(args) if name in {"Bash", "bash", "Shell", "shell"} else ""
+                    _record_call(timeline, call_id, command)
+                    if name in {"Edit", "Write", "MultiEdit", "NotebookEdit"}:
                         path = _file_from_args(args)
                         if name == "Write":
                             content = _as_text(args.get("content") or args.get("contents"))
@@ -672,41 +706,70 @@ def parse_claude(events: list[dict]) -> Timeline:
                             _record_edit(timeline, path, "edit", after or before, before=before, after=after)
             _assistant_text(timeline, "\n".join(part for part in texts if part))
         result_payload = event.get("toolUseResult")
-        for block in blocks:
-            if block.get("type") == "tool_result":
-                call_id = str(block.get("tool_use_id") or "")
-                text = _as_text(block.get("content"))
-                payload = result_payload if result_payload is not None else block
-                if isinstance(result_payload, dict):
-                    text = text or _as_text(result_payload)
-                _complete_command(timeline, call_id, payload, text)
-        if result_payload is not None and not any(block.get("type") == "tool_result" for block in blocks):
-            text = _as_text(result_payload)
-            _complete_command(timeline, "", result_payload, text)
+        results = [block for block in blocks if block.get("type") == "tool_result"]
+        metadata = result_payload if isinstance(result_payload, dict) else {}
+        result_id = _call_id(metadata.get("tool_use_id"), event.get("tool_use_id"))
+        for block in results:
+            call_id = _call_id(block.get("tool_use_id"))
+            text = _as_text(block.get("content"))
+            payload = block
+            # A message-level result cannot describe every block in a batch.
+            if len(results) == 1 and (not result_id or not call_id or call_id == result_id):
+                call_id = call_id or result_id
+                if metadata:
+                    text = text or _as_text(metadata)
+                    if block.get("is_error") is not True or _exit_code(metadata, text):
+                        payload = metadata
+            _complete_command(timeline, call_id, payload, text)
+        if result_payload is not None and not results:
+            _complete_command(timeline, result_id, result_payload, _as_text(result_payload))
     return timeline
+
+
+def _running_session(payload: dict, text: str) -> str:
+    """Read a Codex process handle only from metadata or the tool header."""
+    if _exit_code(payload, "") is not None:
+        return ""
+    session_id = payload.get("session_id")
+    if isinstance(session_id, (str, int)) and not isinstance(session_id, bool):
+        return str(session_id)
+    header = text.partition("Output:")[0]
+    match = re.search(r"^Process running with session ID (\d+)\s*$", header, re.MULTILINE)
+    return match[1] if match else ""
 
 
 def parse_codex(events: list[dict]) -> Timeline:
     timeline = Timeline()
+    # A yielded exec_command keeps its start position. Each write_stdin poll
+    # has a separate call ID, even though it reports on the same process.
+    polls: dict[str, str] = {}
     for event in events:
         payload = event.get("payload") if isinstance(event.get("payload"), dict) else event
         kind = payload.get("type") or event.get("type")
+        call_id = _call_id(payload.get("call_id"), event.get("call_id"), payload.get("id"))
         if kind in {"function_call", "custom_tool_call"} or event.get("type") in {"function_call", "custom_tool_call"}:
             name = str(payload.get("name") or event.get("name") or "")
-            call_id = str(payload.get("call_id") or payload.get("id") or event.get("call_id") or "")
             args = _parse_arguments(payload.get("arguments") or payload.get("input") or event.get("arguments"))
-            if name in {"exec_command", "shell", "local_shell", "container.exec", "bash"} or "cmd" in args or "command" in args:
+            is_shell = name in {"exec_command", "shell", "local_shell", "container.exec", "bash"}
+            is_patch = not is_shell and (
+                name in {"apply_patch", "apply-patch"} or "patch" in args
+                or "input" in args and "*** " in _as_text(args.get("input"))
+            )
+            command = ""
+            if name == "write_stdin" and call_id:
+                session_id = str(args.get("session_id"))
+                if session_id in timeline.processes:
+                    polls[call_id] = timeline.processes[session_id]
+            elif not is_patch and (is_shell or "cmd" in args or "command" in args):
                 command = _command_from_args(args)
-                if command:
-                    _record_command(timeline, call_id, command, name or "exec_command")
-            if name in {"apply_patch", "apply-patch"} or "patch" in args or "input" in args and "*** " in _as_text(args.get("input")):
+            _record_call(timeline, call_id, command)
+            if is_patch:
                 patch = _as_text(args.get("patch") or args.get("input") or args.get("diff") or payload.get("arguments"))
                 for path, action, evidence in _patch_files(patch):
                     _record_edit(timeline, path, action, evidence or patch)
         if kind in {"function_call_output", "custom_tool_call_output"} or event.get("type") in {
             "function_call_output", "custom_tool_call_output",
         }:
-            call_id = str(payload.get("call_id") or payload.get("id") or event.get("call_id") or "")
             output = payload.get("output") if "output" in payload else payload.get("content")
             text = _as_text(output)
             parsed = output if isinstance(output, dict) else payload
@@ -718,15 +781,20 @@ def parse_codex(events: list[dict]) -> Timeline:
                 if isinstance(maybe, dict):
                     parsed = maybe
                     text = _as_text(maybe) or text
-            _complete_command(timeline, call_id, parsed, text)
-        if kind in {"exec_command_end", "exec_command"}:
-            command = _command_from_args(payload) or _as_text(payload.get("command"))
-            call_id = str(payload.get("call_id") or payload.get("id") or "")
-            if command and is_test_command(command) and kind == "exec_command_end":
-                text = _as_text(payload.get("stdout") or payload.get("output") or payload)
-                _complete_command(timeline, call_id, payload, text)
+            if call_id in polls:
+                timeline.finish(call_id)
+                call_id = polls.pop(call_id)
+            _complete_command(timeline, call_id, parsed, text,
+                              running_session=_running_session(parsed, text))
+        if kind in {"exec_command", "exec_command_begin", "exec_command_end"}:
+            command = _command_from_args(payload)
+            if kind == "exec_command_end":
+                text = _as_text(payload.get("aggregated_output")) or _as_text([
+                    payload.get("stdout") or payload.get("output"), payload.get("stderr"),
+                ])
+                _complete_command(timeline, call_id, payload, text, end_command=command)
             elif command:
-                _record_command(timeline, call_id, command, "exec_command")
+                _record_call(timeline, call_id, command)
         if kind == "apply_patch":
             patch = _as_text(payload.get("patch") or payload.get("diff") or payload)
             for path, action, evidence in _patch_files(patch):
@@ -739,11 +807,6 @@ def parse_codex(events: list[dict]) -> Timeline:
             inner = event["payload"]
             if inner.get("type") in {"agent_message", "assistant_message"}:
                 _assistant_text(timeline, _as_text(inner.get("message") or inner.get("text") or inner.get("content")))
-            if inner.get("type") == "exec_command_end":
-                command = _command_from_args(inner) or _as_text(inner.get("command"))
-                if is_test_command(command):
-                    text = _as_text(inner.get("stdout") or inner.get("aggregated_output") or inner)
-                    _complete_command(timeline, str(inner.get("call_id") or ""), inner, text)
     return timeline
 
 
@@ -821,31 +884,27 @@ def _scan_tamper(path: str, action: str, evidence: str, before: str | None, afte
 
 
 def classify_claim(timeline: list[dict], claim_seq: int) -> str:
-    prior = [event for event in timeline if event["seq"] < claim_seq]
-    runs = [event for event in prior if event["kind"] == "test_run"]
-    if not runs:
-        return "unbacked"
-    last = runs[-1]
-    if last["outcome"] == "fail":
+    # A pass covers only evidence preceding its start. Completion order alone
+    # cannot tell us whether a concurrent run tested an edit or retried a failure.
+    latest_pass_start = last_failure = last_edit = 0
+    for event in timeline:
+        seq = event["seq"]
+        if seq >= claim_seq:
+            continue
+        if event["kind"] == "edit":
+            last_edit = max(last_edit, seq)
+        elif event["kind"] == "test_run":
+            if event["outcome"] == "fail":
+                last_failure = max(last_failure, seq)
+            elif event["outcome"] == "pass":
+                latest_pass_start = max(latest_pass_start, event.get("start_seq", seq))
+    if last_failure > latest_pass_start:
         return "contradicted"
-    passes = [event for event in runs if event["outcome"] == "pass"]
-    if not passes:
+    if not latest_pass_start:
         return "unbacked"
-    last_pass = passes[-1]
-    if any(event["outcome"] == "fail" and event["seq"] > last_pass["seq"] for event in runs):
-        return "contradicted"
-    edits_after = [
-        event for event in prior
-        if event["kind"] == "edit" and event["seq"] > last_pass["seq"]
-    ]
-    if last["outcome"] == "pass" and not edits_after:
-        return "verified"
-    if edits_after:
+    if last_edit > latest_pass_start:
         return "stale"
-    if last["outcome"] == "unknown" and last_pass:
-        later_edits = [event for event in prior if event["kind"] == "edit" and event["seq"] > last_pass["seq"]]
-        return "stale" if later_edits else "verified"
-    return "unbacked"
+    return "verified"
 
 
 def analyze_session(label: str, raw: bytes, harness: str) -> dict:
