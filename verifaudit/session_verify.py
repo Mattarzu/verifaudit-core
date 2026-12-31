@@ -1040,14 +1040,34 @@ def _md_cell(value: object) -> str:
             .replace("|", "\\|"))
 
 
-def _safe_git_md_cell(value: object) -> str:
-    # With Git evidence, arbitrary filenames are also untrusted markup.
+def _safe_md_cell(value: object) -> str:
+    # Filenames from logs and Git are untrusted markup.
     return "".join(f"&#{ord(char)};" if char in "\\|`[]()!*_#:+-"
                    else html.escape(char, quote=True) for char in _visible(value))
 
 
-def render_markdown(result: dict) -> str:
-    cell = _safe_git_md_cell if "git_crosscheck" in result else _md_cell
+_TIMELINE_COLUMNS = ("session", "seq", "event", "status", "detail")
+
+
+def _timeline_rows(result: dict) -> list[tuple]:
+    """Use completed events and final verdicts, including any Git cross-check."""
+    rows = []
+    for session in result["sessions"]:
+        label = session["label"]
+        for run in session["test_runs"]:
+            code = run["exit_code"]
+            rows.append((label, run["seq"], "test run", run["outcome"],
+                         f"exit {code}" if code is not None else None))
+        for edit in session["edits"]:
+            kind = "test file" if edit["test_file"] else "file"
+            rows.append((label, edit["seq"], kind, edit["action"], edit["path"]))
+    for claim in result["claims"]:
+        rows.append((claim["session"], claim["seq"], "claim", claim["status"], claim.get("git_reason")))
+    return sorted(rows, key=lambda row: (row[0], row[1]))
+
+
+def render_markdown(result: dict, *, timeline: bool = False) -> str:
+    cell = _safe_md_cell if timeline or "git_crosscheck" in result else _md_cell
     summary = result["summary"]
     lines = [
         "# verifaudit session-verify",
@@ -1075,6 +1095,11 @@ def render_markdown(result: dict) -> str:
             )) + " |")
     else:
         lines.append("None.")
+    if timeline:
+        lines += ["", "## Timeline", "", "| " + " | ".join(_TIMELINE_COLUMNS) + " |",
+                  "| " + " | ".join(["---"] * len(_TIMELINE_COLUMNS)) + " |"]
+        lines.extend("| " + " | ".join(cell(value) for value in row) + " |"
+                     for row in _timeline_rows(result))
     lines += ["", "## Tamper", ""]
     if result["tamper_events"]:
         lines += ["| session | file | line | rule | severity | detail | evidence |",
@@ -1116,7 +1141,7 @@ def _html_text(value: object) -> str:
     return text.replace(":", "&#58;")
 
 
-def render_html(result: dict) -> str:
+def render_html(result: dict, *, timeline: bool = False) -> str:
     summary = result["summary"]
     parts = [
         "<!doctype html>",
@@ -1148,7 +1173,14 @@ def render_html(result: dict) -> str:
             ) + "</tr>")
     else:
         parts.append("<tr><td colspan='5'>—</td></tr>")
-    parts += ["</tbody></table>", "<h2>Tamper</h2>", "<table><thead><tr>"]
+    parts.append("</tbody></table>")
+    if timeline:
+        parts += ["<h2>Timeline</h2>", "<table><thead><tr>",
+                  *[f'<th scope="col">{key}</th>' for key in _TIMELINE_COLUMNS], "</tr></thead><tbody>"]
+        for row in _timeline_rows(result):
+            parts.append("<tr>" + "".join(f"<td>{_html_text(value)}</td>" for value in row) + "</tr>")
+        parts.append("</tbody></table>")
+    parts += ["<h2>Tamper</h2>", "<table><thead><tr>"]
     for key in ("session", "file", "line", "rule", "severity", "detail", "evidence"):
         parts.append(f'<th scope="col">{key}</th>')
     parts.append("</tr></thead><tbody>")
@@ -1194,13 +1226,15 @@ def render_html(result: dict) -> str:
     return "\n".join(parts) + "\n"
 
 
-def render_report(result: dict, fmt: str) -> str:
+def render_report(result: dict, fmt: str, *, timeline: bool = False) -> str:
+    if fmt == "json" and timeline:
+        raise FormatError("session-verify: --timeline requiere --format md o html")
     if fmt == "json":
         return json.dumps(result, ensure_ascii=False, sort_keys=True) + "\n"
     if fmt == "md":
-        return render_markdown(result)
+        return render_markdown(result, timeline=timeline)
     if fmt == "html":
-        return render_html(result)
+        return render_html(result, timeline=timeline)
     raise FormatError("session-verify: formato no soportado")
 
 
@@ -1269,17 +1303,19 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--format", choices=FORMATS, default="json")
     parser.add_argument("--harness", choices=HARNESSES, default="auto")
     parser.add_argument("--out", type=Path)
-    # Existing invocation help/error bytes remain stable. The new option's
-    # own help is available with --git-repo . --help; see README.
+    # Preserve legacy help/error bytes. Include optional flags in help when requested.
     options = argv[:argv.index("--")] if "--" in argv else argv
     using_git = any(value == "--git-repo" or value.startswith("--git-repo=") for value in options)
     if using_git:
         parser.add_argument("--git-repo", type=Path, required=True)
+    if "--timeline" in options:
+        parser.add_argument("--timeline", action="store_true",
+                            help="Show test results, edits and claims in session order (md or html).")
     args = parser.parse_args(argv)
     git_repo = getattr(args, "git_repo", None)
     try:
         result = verify_sessions(args.path, args.harness, git_repo=git_repo)
-        rendered = render_report(result, args.format)
+        rendered = render_report(result, args.format, timeline=getattr(args, "timeline", False))
         if args.out is not None:
             if git_repo is None:
                 _write_out(args.out, rendered)
