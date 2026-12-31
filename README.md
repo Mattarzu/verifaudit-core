@@ -137,7 +137,7 @@ python -m verifaudit tamper BASE HEAD --repo .
   producers or provide an atomic snapshot against concurrent writers; use a
   stable directory. No writes, network, or task execution. The new command has
   its own `--help` to preserve legacy CLI help/error bytes.
-- `session-verify PATH [--format json|md|html] [--harness auto|claude-code|codex] [--out FILE]`
+- `session-verify PATH [--format json|md|html] [--timeline] [--harness auto|claude-code|codex] [--out FILE]`
   audits Claude Code or Codex JSONL session logs offline, without network or a
   model. `PATH` may be one `.jsonl` file or a directory of `.jsonl` files walked
   in relative-path order. Symbolic links, missing paths, `..` traversal and
@@ -150,6 +150,11 @@ python -m verifaudit tamper BASE HEAD --repo .
   scripts. Exit 0 means every claim is verified and there are no tamper
   findings; exit 1 means a stale, unbacked or contradicted claim, or tamper;
   exit 2 means invalid input.
+  Add `--timeline` to Markdown or HTML to see completed test runs, file changes
+  and claims in event order within each session. The table includes logged file
+  paths and exit codes but omits commands and test output. For example,
+  `python -m verifaudit session-verify fixtures/session_verify/codex-stale.jsonl --format md --timeline`
+  shows a pass, an edit to `src/app.py` and a stale claim (exit 1).
 - `manifest DIRECTORY [--out FILE] [--fecha DATE] [--seed TOKEN]` writes a
   deterministic SHA-256 manifest of every regular file under `DIRECTORY`.
   Paths are relative POSIX names sorted as UTF-8. The JSON is canonical
