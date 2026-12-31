@@ -24,7 +24,7 @@ Expected result: **one stale claim, zero verified claims, exit 1**. The syntheti
 
 At [commit e8ce55cb42ab](https://github.com/Mattarzu/verifaudit-core/tree/e8ce55cb42ab5fc942a3fdff32ce0d0ab096829a), independent local QA recorded **567 passed tests, 71 passed subtests, and six of six synthetic benchmark cases** (no live provider calls in that benchmark). These are bounded local results, not hosted CI, production adoption, universal correctness, or an endorsement. The fixture and output SHA-256 values are in the [demo manifest](docs/demo/manifest.json).
 
-MIT · offline-first · Python. No model or network is needed for the documented session and receipt checks. A receipt can demonstrate internal consistency; it cannot authenticate its author. Candidate execution requires an independently reviewed local isolation environment and trusted synthetic inputs.
+[Apache-2.0](LICENSE) · offline-first · Python. No model or network is needed for the documented session and receipt checks. A receipt can demonstrate internal consistency; it cannot authenticate its author. Candidate execution requires an independently reviewed local isolation environment and trusted synthetic inputs.
 
 ## Reference documentation
 
@@ -367,3 +367,9 @@ un resultado sano. Los demás mutantes se califican igual que antes.
 ## Offline synthetic benchmark
 
 See [bench/README.md](bench/README.md) for the input-only synthetic corpus, integrity checks and the executable offline session-verification benchmark. No provider performance or real user data is claimed.
+
+## License
+
+VerifAudit is licensed under the [Apache License, Version 2.0](LICENSE) starting with the commit that introduced this [license change](CHANGELOG.md#license-change). Versions released before that commit remain available under the [historical MIT license](https://github.com/Mattarzu/verifaudit-core/blob/bfe4f5a79e3428f17e8dcf63ec3bda1b23e06306/LICENSE).
+
+See [NOTICE](NOTICE) for copyright and third-party font notices and [TRADEMARKS.md](TRADEMARKS.md) for use of the VerifAudit name and logo.
